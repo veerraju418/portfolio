@@ -1,0 +1,57 @@
+<section id="skills" class="skills-section">
+  <div class="container mx-auto px-6 py-20">
+    <!-- Section Header -->
+    <div class="text-center mb-16" @fadeInUp>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+        My <span class="text-primary">Skills</span>
+      </h2>
+      <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        A comprehensive toolkit spanning modern web development, from frontend frameworks to backend architectures
+      </p>
+    </div>
+
+    <!-- Skills Grid -->
+    <div class="skills-grid">
+      <div
+        *ngFor="let category of skillCategories; let i = index"
+        class="skill-category-card"
+        [style.animation-delay.ms]="i * 150"
+        @fadeInUp
+      >
+        <!-- Category Header -->
+        <div class="category-header">
+          <div class="category-icon">{{ category.icon }}</div>
+          <h3 class="category-title">{{ category.name }}</h3>
+        </div>
+
+        <!-- Skills List -->
+        <div class="skills-list">
+          <span
+            *ngFor="let skill of category.skills; let j = index"
+            class="skill-tag"
+            [style.animation-delay.ms]="(i * 150) + (j * 50)"
+            @skillItem
+          >
+            {{ skill.name }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="skills-footer" @fadeInUp>
+      <div class="tech-stack">
+        <h3 class="text-2xl font-semibold text-white mb-6 text-center">Tech Stack Highlights</h3>
+        <div class="tech-badges">
+          <span class="tech-badge">Angular 19</span>
+          <span class="tech-badge">Spring Boot 3</span>
+          <span class="tech-badge">TypeScript</span>
+          <span class="tech-badge">Java 17+</span>
+          <span class="tech-badge">PostgreSQL</span>
+          <span class="tech-badge">AWS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

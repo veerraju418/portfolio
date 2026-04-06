@@ -1,0 +1,148 @@
+<section id="contact" class="contact-section">
+  <div class="container mx-auto px-6 py-20">
+    <!-- Section Header -->
+    <div class="text-center mb-16" @fadeInUp>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+        Get In <span class="text-primary">Touch</span>
+      </h2>
+      <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Ready to bring your ideas to life? Let's discuss how we can work together to create something amazing.
+      </p>
+    </div>
+
+    <div class="contact-content">
+      <!-- Contact Form -->
+      <div class="contact-form-container" @slideInLeft>
+        <div class="form-card glass-card">
+          <h3 class="form-title">Send a Message</h3>
+
+          <form (ngSubmit)="onSubmit()" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" class="form-label">Name *</label>
+                <input
+                  type="text"
+                  id="name"
+                  [(ngModel)]="contactForm.name"
+                  name="name"
+                  class="form-input"
+                  placeholder="Your full name"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email *</label>
+                <input
+                  type="email"
+                  id="email"
+                  [(ngModel)]="contactForm.email"
+                  name="email"
+                  class="form-input"
+                  placeholder="your.email@example.com"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject" class="form-label">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                [(ngModel)]="contactForm.subject"
+                name="subject"
+                class="form-input"
+                placeholder="What's this about?"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="message" class="form-label">Message *</label>
+              <textarea
+                id="message"
+                [(ngModel)]="contactForm.message"
+                name="message"
+                class="form-textarea"
+                placeholder="Tell me about your project or idea..."
+                rows="5"
+                required
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="submit-btn"
+              [disabled]="!isFormValid() || isSubmitting"
+            >
+              <span *ngIf="!isSubmitting">Send Message</span>
+              <span *ngIf="isSubmitting" class="loading">Sending...</span>
+            </button>
+          </form>
+
+          <div *ngIf="submitMessage" class="submit-message" [class.success]="!isSubmitting">
+            {{ submitMessage }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="contact-info" @slideInRight>
+        <div class="info-card glass-card">
+          <h3 class="info-title">Let's Connect</h3>
+          <p class="info-description">
+            I'm always interested in new opportunities and exciting projects.
+            Whether you have a question or just want to say hi, feel free to reach out!
+          </p>
+
+          <div class="contact-details">
+            <div class="detail-item">
+              <div class="detail-icon">📧</div>
+              <div class="detail-content">
+                <h4>Email</h4>
+                <a href="mailto:veerrajusingamsetti54@gmail.com" class="detail-link">
+                  veerrajusingamsetti54@gmail.com
+                </a>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon">📱</div>
+              <div class="detail-content">
+                <h4>Phone</h4>
+                <a href="tel:+916281958370" class="detail-link">
+                  +91 6281958370
+                </a>
+              </div>
+            </div>
+
+            <div class="detail-item">
+              <div class="detail-icon">📍</div>
+              <div class="detail-content">
+                <h4>Location</h4>
+                <p class="detail-text">Hyderabad, India</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <h4 class="social-title">Follow Me</h4>
+            <div class="social-buttons">
+              <a
+                *ngFor="let link of socialLinks"
+                [href]="link.url"
+                class="social-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="social-icon">{{ link.icon }}</span>
+                <span class="social-label">{{ link.name }}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

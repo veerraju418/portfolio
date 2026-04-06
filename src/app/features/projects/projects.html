@@ -1,0 +1,119 @@
+<section id="projects" class="projects-section">
+  <div class="container mx-auto px-6 py-20">
+    <!-- Section Header -->
+    <div class="text-center mb-16" @fadeInUp>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+        Featured <span class="text-primary">Projects</span>
+      </h2>
+      <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        Showcasing full-stack applications built with modern technologies and real-world problem solving
+      </p>
+    </div>
+
+    <!-- Featured Project -->
+    <div *ngIf="featuredProject" class="featured-project mb-16" @fadeInUp>
+      <div class="featured-card glass-card">
+        <div class="featured-content">
+          <div class="featured-badge">
+            <span class="badge">⭐ Featured Project</span>
+          </div>
+
+          <h3 class="project-title">{{ featuredProject.title }}</h3>
+          <p class="project-description">{{ featuredProject.longDescription }}</p>
+
+          <div class="project-features">
+            <h4 class="features-title">Key Features</h4>
+            <ul class="features-list">
+              <li *ngFor="let feature of featuredProject.features" class="feature-item">
+                <span class="feature-bullet">✨</span>
+                <span class="feature-text">{{ feature }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-tech">
+            <div class="tech-stack">
+              <span *ngFor="let tech of featuredProject.technologies" class="tech-badge">
+                {{ tech }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-visual">
+          <div class="project-mockup">
+            <div class="mockup-screen">
+              <div class="mockup-content">
+                <div class="mockup-header">
+                  <div class="mockup-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <div class="mockup-title">SeatPulse</div>
+                </div>
+                <div class="mockup-body">
+                  <div class="seat-layout">
+                    <div class="seat-row">
+                      <div class="seat available"></div>
+                      <div class="seat booked"></div>
+                      <div class="seat selected"></div>
+                      <div class="seat available"></div>
+                    </div>
+                    <div class="seat-row">
+                      <div class="seat booked"></div>
+                      <div class="seat available"></div>
+                      <div class="seat available"></div>
+                      <div class="seat booked"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other Projects -->
+    <div class="other-projects" @fadeInUp>
+      <h3 class="section-subtitle">Other Notable Projects</h3>
+
+      <div class="projects-grid">
+        <div
+          *ngFor="let project of otherProjects; let i = index"
+          class="project-card glass-card"
+          [style.animation-delay.ms]="i * 200"
+          @scaleIn
+        >
+          <div class="project-header">
+            <h4 class="project-title">{{ project.title }}</h4>
+            <div class="project-type">
+              <span class="type-badge">{{ project.technologies[0] }}</span>
+            </div>
+          </div>
+
+          <p class="project-description">{{ project.longDescription }}</p>
+
+          <div class="project-features">
+            <ul class="features-list">
+              <li *ngFor="let feature of project.features" class="feature-item">
+                <span class="feature-bullet">•</span>
+                <span class="feature-text">{{ feature }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="project-tech">
+            <div class="tech-stack">
+              <span *ngFor="let tech of project.technologies" class="tech-badge">
+                {{ tech }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

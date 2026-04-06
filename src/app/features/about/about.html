@@ -1,0 +1,55 @@
+<section id="about" class="about-section">
+  <div class="container mx-auto px-6 py-20">
+    <!-- Section Header -->
+    <div class="text-center mb-16" @fadeInUp>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+        About <span class="text-primary">Me</span>
+      </h2>
+      <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid mb-16">
+      <div
+        *ngFor="let achievement of achievements; let i = index"
+        class="stat-card glass-card"
+        [style.animation-delay.ms]="i * 200"
+        @fadeInUp
+      >
+        <div class="stat-icon">{{ achievement.icon }}</div>
+        <div class="stat-number" @countUp>{{ achievement.number }}</div>
+        <div class="stat-label">{{ achievement.label }}</div>
+      </div>
+    </div>
+
+    <!-- About Content -->
+    <div class="about-content" @fadeInUp>
+      <div class="about-text">
+        <p class="text-lg text-gray-300 leading-relaxed mb-6">
+          {{ summary }}
+        </p>
+        <div class="highlight-box">
+          <h3 class="text-xl font-semibold text-white mb-4">What I Bring to the Table</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <span class="text-primary mr-3 mt-1">✨</span>
+              <span class="text-gray-300">End-to-end ownership from database design to UI deployment</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-3 mt-1">🚀</span>
+              <span class="text-gray-300">Proven track record of 30% performance improvements</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-3 mt-1">🎯</span>
+              <span class="text-gray-300">Expertise in modern Angular and Spring Boot architectures</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-3 mt-1">🤖</span>
+              <span class="text-gray-300">Proficient with AI tools for efficient, quality development</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+<nav [class.scrolled]="isScrolled" class="navbar">
+  <div class="navbar-container">
+    <!-- Logo/Name -->
+    <div class="navbar-brand">
+      <a href="#home" (click)="scrollToSection('#home')" class="brand-text">
+        Veerraju
+      </a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="nav-links-desktop">
+      <a 
+        *ngFor="let link of navLinks" 
+        [href]="link.href" 
+        (click)="scrollToSection(link.href)"
+        class="nav-link"
+      >
+        {{ link.label }}
+      </a>
+    </div>
+
+    <!-- CTA Button -->
+    <div class="nav-cta">
+      <button class="glass-button hire-me-btn" (click)="scrollToSection('#contact')">
+        Hire Me
+      </button>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div 
+    class="mobile-menu" 
+    *ngIf="isMenuOpen" 
+    [@fadeInOut]
+    (click)="closeMenu()"
+  >
+    <div class="mobile-menu-content" (click)="$event.stopPropagation()" [@slideInOut]="isMenuOpen ? 'in' : 'out'">
+      <a 
+        *ngFor="let link of navLinks" 
+        [href]="link.href" 
+        (click)="scrollToSection(link.href)"
+        class="mobile-nav-link"
+      >
+        {{ link.label }}
+      </a>
+      <button class="glass-button hire-me-btn w-full mt-6" (click)="scrollToSection('#contact'); closeMenu()">
+        Hire Me
+      </button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,63 @@
+<section id="experience" class="experience-section">
+  <div class="container mx-auto px-6 py-20">
+    <!-- Section Header -->
+    <div class="text-center mb-16" @fadeInUp>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
+        Work <span class="text-primary">Experience</span>
+      </h2>
+      <div class="w-24 h-1 bg-primary mx-auto mb-8"></div>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+        My professional journey in full-stack development, from internships to enterprise solutions
+      </p>
+    </div>
+
+    <!-- Timeline -->
+    <div class="timeline">
+      <div
+        *ngFor="let exp of experiences; let i = index; let isEven = even"
+        class="timeline-item"
+        [class.left]="isEven"
+        [class.right]="!isEven"
+        [style.animation-delay.ms]="i * 300"
+        @fadeInUp
+      >
+        <!-- Content Card -->
+        <div class="timeline-content" [class.slide-left]="isEven" [class.slide-right]="!isEven">
+          <div class="experience-card glass-card">
+            <!-- Header -->
+            <div class="card-header">
+              <div class="company-info">
+                <h3 class="company-name">{{ exp.company }}</h3>
+                <p class="role">{{ exp.role }}</p>
+                <p class="duration">{{ exp.duration }}</p>
+              </div>
+              <div class="location-badge">
+                <span class="location">{{ exp.location }}</span>
+              </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="achievements">
+              <h4 class="achievements-title">Key Achievements</h4>
+              <ul class="achievements-list">
+                <li *ngFor="let achievement of exp.achievements" class="achievement-item">
+                  <span class="achievement-bullet">▹</span>
+                  <span class="achievement-text">{{ achievement }}</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Technologies -->
+            <div class="technologies">
+              <div class="tech-tags">
+                <span *ngFor="let tech of exp.technologies" class="tech-tag">
+                  {{ tech }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
