@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Veerraju Singamsetti Portfolio
 
 A modern personal portfolio website built with Angular, Tailwind CSS, and GSAP. The site showcases the portfolio sections for Hero, About, Skills, Experience, Projects, Contact, and Footer.
